@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLECTIVO TOMBOLA - Cumpliendo Sueños</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .main-content {
+            padding: 3rem 0;
+            background: white;
+        }
+
+        .prizes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .prize-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .prize-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .prize-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .progress-section {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .package {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .package:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .package.featured {
+            border-color: #ffd700;
+            background: linear-gradient(135deg, #fff, #fffacd);
+        }
+
+        .package h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .contact-section {
+            background: #f8f9fa;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128c7e;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .packages {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">COLECTIVO TOMBOLA</div>
+                <div class="social-links">
+                    <a href="https://instagram.com/colectivotombola" style="color: white; margin-left: 15px;">
+                        <i class="fab fa-instagram"></i> @colectivotombola
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>COLECTIVO TOMBOLA</h1>
+            <p>¡CUMPLIENDO SUEÑOS!</p>
+            <p style="font-size: 1.2rem;">¡NUEVA ACTIVIDAD! TOYOTA FORTUNER 4X4 + CHEVROLET ONIX TURBO 0km</p>
+        </div>
+    </section>
+
+    <section class="main-content">
+        <div class="container">
+            <div class="prizes">
+                <div class="prize-card">
+                    <h3>🏆 PRIMERA SUERTE</h3>
+                    <h2>TOYOTA FORTUNER 4X4</h2>
+                    <p>0km - Directo de agencia</p>
+                </div>
+                <div class="prize-card">
+                    <h3>🏆 SEGUNDA SUERTE</h3>
+                    <h2>CHEVROLET ONIX TURBO</h2>
+                    <p>0km - Directo de agencia</p>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <h2>📊 Progreso de Ventas</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill">
+                        0% Completado
+                    </div>
+                </div>
+                <p><strong>Números vendidos: <span id="soldNumbers">0</span>/1000</strong></p>
+                <p>Cada número: <strong>$1.50</strong></p>
+            </div>
+
+            <div class="packages">
+                <div class="package">
+                    <h3>🎯 Paquete Básico</h3>
+                    <div class="price">$7.50</div>
+                    <p>5 Números</p>
+                    <button class="btn" onclick="selectPackage(5, 7.50)">Comprar Ahora</button>
+                </div>
+                
+                <div class="package featured">
+                    <h3>⭐ MÁS VENDIDO</h3>
+                    <div class="price">$15</div>
+                    <p>10 Números</p>
+                    <button class="btn btn-success" onclick="selectPackage(10, 15)">Comprar Ahora</button>
+                </div>
+                
+                <div class="package">
+                    <h3>💎 Paquete VIP</h3>
+                    <div class="price">$30</div>
+                    <p>25 Números</p>
+                    <button class="btn" onclick="selectPackage(25, 30)">Comprar Ahora</button>
+                </div>
+                
+                <div class="package">
+                    <h3>🏆 Paquete Oro</h3>
+                    <div class="price">$60</div>
+                    <p>50 Números</p>
+                    <button class="btn" onclick="selectPackage(50, 60)">Comprar Ahora</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 2rem 0;">
+                <h3>¿Ya compraste tus números?</h3>
+                <button class="btn" onclick="openCheckModal()">Consultar mis números</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <h2>¿Tienes preguntas?</h2>
+            <p>Contáctanos por WhatsApp para resolver cualquier duda</p>
+            <a href="https://wa.me/593999053073" class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> Escribir por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Colectivo Tombola. Todos los derechos reservados.</p>
+            <p>Síguenos en Instagram: @colectivotombola</p>
+        </div>
+    </footer>
+
+    <!-- Modal para consultar números -->
+    <div id="checkModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckModal()">&times;</span>
+            <h2>Consultar mis números</h2>
+            <p>Ingresa tu correo electrónico para ver tus números comprados:</p>
+            <input type="email" id="emailCheck" placeholder="tu@email.com" style="width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ddd;">
+            <button class="btn" onclick="checkNumbers()">Consultar</button>
+            <div id="numbersResult" style="margin-top: 1rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Configuración con tu número de WhatsApp
+        const WHATSAPP_NUMBER = '593999053073';
+        
+        // Simulación de datos
+        let soldCount = 0;
+        let totalNumbers = 1000;
+        
+        // Actualizar progreso
+        function updateProgress() {
+            const percentage = (soldCount / totalNumbers) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressFill').textContent = percentage.toFixed(2) + '% Completado';
+            document.getElementById('soldNumbers').textContent = soldCount;
+        }
+        
+        // Seleccionar paquete
+        function selectPackage(numbers, price) {
+            const message = `¡Hola! Quiero comprar ${numbers} números por $${price} para la rifa de TOYOTA FORTUNER + CHEVROLET ONIX`;
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Simular incremento en ventas
+            soldCount += numbers;
+            updateProgress();
+        }
+        
+        // Modal functions
+        function openCheckModal() {
+            document.getElementById('checkModal').style.display = 'block';
+        }
+        
+        function closeCheckModal() {
+            document.getElementById('checkModal').style.display = 'none';
+            document.getElementById('numbersResult').innerHTML = '';
+            document.getElementById('emailCheck').value = '';
+        }
+        
+        function checkNumbers() {
+            const email = document.getElementById('emailCheck').value;
+            if (!email) {
+                alert('Por favor ingresa tu correo electrónico');
+                return;
+            }
+            
+            // Simular búsqueda de números
+            const numbers = [];
+            for (let i = 0; i < 5; i++) {
+                numbers.push(Math.floor(Math.random() * 1000).toString().padStart(4, '0'));
+            }
+            
+            document.getElementById('numbersResult').innerHTML = `
+                <h4>¡Tus números son:</h4>
+                <p style="font-size: 1.2rem; color: #667eea; font-weight: bold;">
+                    ${numbers.join(', ')}
+                </p>
+            `;
+        }
+        
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('checkModal');
+            if (event.target == modal) {
+                closeCheckModal();
+            }
+        }
+        
+        // Inicializar
+        updateProgress();
+    </script>
+</body>
+</html>
